@@ -1,4 +1,5 @@
-
+CREATE DATABASE IF NOT EXISTS puskesmas_db;
+USE puskesmas_db;
 
 -- Tabel Users (Admin, Loket, Poli, Kasir)
 CREATE TABLE `users` (
