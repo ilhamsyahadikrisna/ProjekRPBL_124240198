@@ -37,28 +37,19 @@ function check_role($roles) {
 
 // Generate Nomor Rekam Medis (RM)
 function generate_no_rm($pdo) {
-    $sequence_name = 'no_rm';
+    $today = date('Ymd');
+    $sequence_name = "no_rm_{$today}";
     // Gunakan tabel sequence agar atomic
     $pdo->query("INSERT INTO sequences (name, value) VALUES ('$sequence_name', 1) ON DUPLICATE KEY UPDATE value = value + 1");
     $stmt = $pdo->query("SELECT value FROM sequences WHERE name = '$sequence_name'");
     $next_num = $stmt->fetchColumn();
     
-    // Sinkronisasi data lama dengan sequences jika baru diinisialisasi
-    if ($next_num == 1) {
-        $stmt_check = $pdo->query("SELECT MAX(CAST(SUBSTRING(no_rm, 3) AS UNSIGNED)) FROM pasien");
-        $max = (int)$stmt_check->fetchColumn();
-        if ($max > 0) {
-            $next_num = $max + 1;
-            $pdo->query("UPDATE sequences SET value = $next_num WHERE name = '$sequence_name'");
-        }
-    }
-    
-    return 'RM' . str_pad($next_num, 6, '0', STR_PAD_LEFT);
+    return 'RM-' . date('Ymd') . '-' . str_pad($next_num, 4, '0', STR_PAD_LEFT);
 }
 
 // Generate Nomor Antrean per Poli
-function generate_no_antrean($pdo, $poli) {
-    $today = date('Y-m-d');
+function generate_no_antrean($pdo, $poli, $date = null) {
+    $target_date = $date ?: date('Y-m-d');
     $prefix = '';
     
     switch(strtolower($poli)) {
@@ -70,7 +61,7 @@ function generate_no_antrean($pdo, $poli) {
     }
     
     // Nama sequence per poli per hari, contoh: antrean_2026-04-25_A
-    $sequence_name = "antrean_{$today}_{$prefix}";
+    $sequence_name = "antrean_{$target_date}_{$prefix}";
     $pdo->query("INSERT INTO sequences (name, value) VALUES ('$sequence_name', 1) ON DUPLICATE KEY UPDATE value = value + 1");
     $stmt = $pdo->query("SELECT value FROM sequences WHERE name = '$sequence_name'");
     $next_num = $stmt->fetchColumn();

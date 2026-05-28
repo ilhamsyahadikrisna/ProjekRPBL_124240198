@@ -25,6 +25,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             $_SESSION['username'] = $user['username'];
             $_SESSION['nama_lengkap'] = $user['nama_lengkap'];
             $_SESSION['role'] = $user['role'];
+            $_SESSION['pasien_id'] = $user['pasien_id'];
             
             header("Location: dashboard.php");
             exit();
@@ -75,9 +76,13 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 </button>
             </form>
             
-            <div style="margin-top: 2rem; text-align: center; color: var(--text-light); font-size: 0.85rem;">
-                <p>Default Login:<br>
-                Admin (admin/password) | Loket (loket/password)</p>
+            <div style="margin-top: 1.5rem; text-align: center; color: var(--text-light); font-size: 0.9rem;">
+                Calon Pasien Baru? <a href="register.php" style="font-weight: 600; color: var(--primary-color);">Registrasi Online Di Sini</a>
+            </div>
+            
+            <div style="margin-top: 1.5rem; text-align: center; color: var(--text-light); font-size: 0.82rem; border-top: 1px dashed var(--border-color); padding-top: 1rem;">
+                <p>Default Staf Login:<br>
+                Admin (admin/password) | Loket (loket/password) | Kasir (kasir/password)</p>
             </div>
             </div>
         </div>

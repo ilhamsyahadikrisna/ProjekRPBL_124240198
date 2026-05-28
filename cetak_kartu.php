@@ -1,12 +1,18 @@
 <?php
 require_once 'config.php';
-check_role(['admin', 'loket']);
+check_role(['admin', 'loket', 'pasien']);
 
 if (!isset($_GET['id'])) {
     die("ID Pasien tidak ditemukan.");
 }
 
 $id = $_GET['id'];
+
+// Keamanan: Jika role adalah pasien, pastikan mereka hanya bisa melihat data kartu mereka sendiri
+if ($_SESSION['role'] === 'pasien' && (!isset($_SESSION['pasien_id']) || $id != $_SESSION['pasien_id'])) {
+    die("Akses ditolak! Anda hanya dapat mencetak kartu berobat Anda sendiri.");
+}
+
 $stmt = $pdo->prepare("SELECT * FROM pasien WHERE id = ?");
 $stmt->execute([$id]);
 $pasien = $stmt->fetch();

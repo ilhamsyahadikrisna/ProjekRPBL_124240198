@@ -10,7 +10,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $alamat = trim($_POST['alamat']);
     $no_telepon = trim($_POST['no_telepon']);
     $poli_tujuan = $_POST['poli_tujuan'];
-    
+    $keluhan = trim($_POST['keluhan']);
+
     try {
         $pdo->beginTransaction();
         
@@ -27,8 +28,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $tanggal_hari_ini = date('Y-m-d');
         
         // 4. Insert Antrean
-        $stmt = $pdo->prepare("INSERT INTO antrean (pasien_id, nomor_antrean, poli_tujuan, tanggal) VALUES (?, ?, ?, ?)");
-        $stmt->execute([$pasien_id, $no_antrean, $poli_tujuan, $tanggal_hari_ini]);
+        $stmt = $pdo->prepare("INSERT INTO antrean (pasien_id, nomor_antrean, poli_tujuan, keluhan, tanggal) VALUES (?, ?, ?, ?, ?)");
+        $stmt->execute([$pasien_id, $no_antrean, $poli_tujuan, $keluhan, $tanggal_hari_ini]);
         
         $pdo->commit();
         
@@ -96,8 +97,13 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         </div>
         
         <div class="form-group">
+            <label class="form-label" for="keluhan">Keluhan Medis</label>
+            <textarea id="keluhan" name="keluhan" class="form-control" rows="2" required placeholder="Tuliskan keluhan atau gejala yang dirasakan pasien..."></textarea>
+        </div>
+
+        <div class="form-group">
             <label class="form-label" for="alamat">Alamat Lengkap</label>
-            <textarea id="alamat" name="alamat" class="form-control" rows="3" required placeholder="Nama Jalan, RT/RW, Desa/Kelurahan"></textarea>
+            <textarea id="alamat" name="alamat" class="form-control" rows="2" required placeholder="Nama Jalan, RT/RW, Desa/Kelurahan"></textarea>
         </div>
         
         <div style="margin-top: 2rem; display: flex; gap: 1rem; justify-content: flex-end;">

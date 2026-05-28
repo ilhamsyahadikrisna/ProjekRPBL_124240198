@@ -1,25 +1,3 @@
-CREATE DATABASE IF NOT EXISTS puskesmas_db;
-USE puskesmas_db;
-
--- Tabel Users (Admin, Loket, Poli, Kasir)
-CREATE TABLE `users` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `username` varchar(50) NOT NULL,
-  `password` varchar(255) NOT NULL,
-  `nama_lengkap` varchar(100) NOT NULL,
-  `role` enum('admin','loket','poli','kasir') NOT NULL,
-  `created_at` timestamp DEFAULT CURRENT_TIMESTAMP,
-  PRIMARY KEY (`id`),
-  UNIQUE KEY `username` (`username`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
--- Insert Default Admin
-INSERT INTO `users` (`username`, `password`, `nama_lengkap`, `role`) VALUES
-('admin', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'Administrator', 'admin'),
-('loket', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'Petugas Pendaftaran', 'loket'),
-('poli', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'Dokter Poli Umum', 'poli'),
-('kasir', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'Petugas Kasir', 'kasir');
--- (Password default untuk semua adalah: password)
 
 -- Tabel Pasien
 CREATE TABLE `pasien` (
@@ -37,6 +15,32 @@ CREATE TABLE `pasien` (
   UNIQUE KEY `nik` (`nik`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
+-- Tabel Users (Admin, Loket, Poli, Kasir, Pasien)
+CREATE TABLE `users` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `username` varchar(50) NOT NULL,
+  `password` varchar(255) NOT NULL,
+  `nama_lengkap` varchar(100) NOT NULL,
+  `role` enum('admin','loket','poli','kasir','pasien') NOT NULL,
+  `nik` varchar(16) DEFAULT NULL,
+  `email` varchar(100) DEFAULT NULL,
+  `pasien_id` int(11) DEFAULT NULL,
+  `created_at` timestamp DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `username` (`username`),
+  KEY `pasien_id` (`pasien_id`),
+  CONSTRAINT `users_ibfk_1` FOREIGN KEY (`pasien_id`) REFERENCES `pasien` (`id`) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Insert Default Admin
+INSERT INTO `users` (`username`, `password`, `nama_lengkap`, `role`) VALUES
+('admin', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'Administrator', 'admin'),
+('loket', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'Petugas Pendaftaran', 'loket'),
+('poli', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'Dokter Poli Umum', 'poli'),
+('kasir', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'Petugas Kasir', 'kasir');
+-- (Password default untuk semua adalah: password)
+
+
 -- Tabel Antrean
 CREATE TABLE `antrean` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -44,6 +48,7 @@ CREATE TABLE `antrean` (
   `nomor_antrean` varchar(10) NOT NULL,
   `poli_tujuan` varchar(50) NOT NULL,
   `status` enum('menunggu','dipanggil','diperiksa','selesai','batal') DEFAULT 'menunggu',
+  `keluhan` text DEFAULT NULL,
   `tanggal` date NOT NULL,
   `created_at` timestamp DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),

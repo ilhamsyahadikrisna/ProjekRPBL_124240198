@@ -18,6 +18,7 @@ if ($search) {
 if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['ambil_antrean'])) {
     $pasien_id = $_POST['pasien_id'];
     $poli_tujuan = $_POST['poli_tujuan'];
+    $keluhan = trim($_POST['keluhan']);
     $tanggal_hari_ini = date('Y-m-d');
     
     // Cek apakah sudah ambil antrean hari ini di poli yang sama
@@ -29,8 +30,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['ambil_antrean'])) {
     } else {
         $no_antrean = generate_no_antrean($pdo, $poli_tujuan);
         
-        $stmt = $pdo->prepare("INSERT INTO antrean (pasien_id, nomor_antrean, poli_tujuan, tanggal) VALUES (?, ?, ?, ?)");
-        $stmt->execute([$pasien_id, $no_antrean, $poli_tujuan, $tanggal_hari_ini]);
+        $stmt = $pdo->prepare("INSERT INTO antrean (pasien_id, nomor_antrean, poli_tujuan, keluhan, tanggal) VALUES (?, ?, ?, ?, ?)");
+        $stmt->execute([$pasien_id, $no_antrean, $poli_tujuan, $keluhan, $tanggal_hari_ini]);
         
         $_SESSION['flash'] = "Berhasil mengambil antrean: $no_antrean untuk $poli_tujuan";
         header("Location: pasien_lama.php?search=" . urlencode($_GET['search']));
@@ -113,6 +114,10 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['ambil_antrean'])) {
                         <option value="KIA">Poli KIA & KB</option>
                         <option value="Lansia">Poli Lansia</option>
                     </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="keluhan">Keluhan Medis</label>
+                    <textarea id="keluhan" name="keluhan" class="form-control" rows="2" required placeholder="Tuliskan keluhan atau gejala pasien..."></textarea>
                 </div>
                 <button type="submit" name="ambil_antrean" class="btn btn-success btn-block" style="margin-top: 1rem;">
                     <i class="fa-solid fa-ticket"></i> Buat Nomor Antrean

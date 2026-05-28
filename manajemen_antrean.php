@@ -93,7 +93,12 @@ $antrean_list = $stmt->fetchAll();
                         <tr style="<?= $row['status'] == 'dipanggil' ? 'background-color: #f0fdfa;' : '' ?>">
                             <td><h3 style="margin: 0; color: var(--primary-color);"><?= $row['nomor_antrean'] ?></h3></td>
                             <td><?= $row['no_rm'] ?></td>
-                            <td><?= htmlspecialchars($row['nama']) ?></td>
+                            <td>
+                                <strong><?= htmlspecialchars($row['nama']) ?></strong>
+                                <?php if (!empty($row['keluhan'])): ?>
+                                    <br><small style="color: #64748b; font-style: italic;"><i class="fa-solid fa-notes-medical"></i> Keluhan: "<?= htmlspecialchars($row['keluhan']) ?>"</small>
+                                <?php endif; ?>
+                            </td>
                             <td><?= strtoupper($row['poli_tujuan']) ?></td>
                             <td>
                                 <?php 
